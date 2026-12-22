@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أنشطة أكوا هاوس — دار المياه | بوابة الأكاديميات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0b2d48;
+      --aqua: #0d7a99;
+      --aqua-light: #e7f6fa;
+      --gold: #c89d42;
+      --gold-soft: #fbf5e6;
+      --bg: #f6f9fb;
+      --card: #ffffff;
+      --text: #102536;
+      --muted: #587084;
+      --border: #dce8ef;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(11, 45, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--aqua) 100%);
+      color: #fff;
+      padding: 16px 20px 22px;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 22px rgba(11, 45, 72, 0.16);
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 14px;
+      padding: 5px;
+      border: 2px solid var(--gold);
+    }
+    .brand-title { font-size: 1.2rem; font-weight: 800; }
+    .brand-sub { font-size: 0.85rem; color: #dff4fa; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-call {
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .btn-call:hover { transform: translateY(-1px); }
+
+    /* Compact Audio & Lang Toggle */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill-btn.muted { opacity: 0.78; background: rgba(0, 0, 0, 0.22); }
+
+    main {
+      max-width: 1160px;
+      margin: 22px auto 50px;
+      padding: 0 18px;
+    }
+
+    /* Simple Motivational Line */
+    .motto-line {
+      text-align: center;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 20px;
+      padding: 4px 10px;
+    }
+    .motto-line span {
+      color: var(--aqua);
+    }
+
+    /* Interactive Grid */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .activity-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .activity-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 34px rgba(11, 45, 72, 0.14);
+    }
+    .card-cover {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: var(--aqua-light);
+    }
+    .card-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-title { font-size: 1.18rem; font-weight: 900; color: var(--navy); }
+    .card-coach { font-size: 0.88rem; color: var(--aqua); font-weight: 700; }
+    .card-time { font-size: 0.84rem; color: var(--muted); }
+    .card-cta {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Activity Detail View */
+    #detailView { display: none; }
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .btn-back {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 3-Image Crossfade Slider every 3s */
+    .slider-box {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      background: var(--navy);
+    }
+    .slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.85s ease, transform 3.2s ease;
+    }
+    .slide-img.active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+    .slider-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      cursor: pointer;
+    }
+    .slider-dot.active { background: var(--gold); transform: scale(1.2); }
+
+    .detail-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-head h2 { font-size: 1.5rem; font-weight: 900; color: var(--navy); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: var(--aqua-light);
+      color: var(--navy);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Price Toggles */
+    .filters-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .toggle-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--aqua);
+      color: #fff;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+    th {
+      background: var(--aqua-light);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* Smart Calculator */
+    .calc-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .calc-field select, .calc-field input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .calc-result {
+      background: linear-gradient(135deg, var(--navy), var(--aqua));
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .calc-total {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .calc-note {
+      font-size: 0.84rem;
+      color: #e4f4fa;
+    }
+
+    .info-list { list-style: none; display: grid; gap: 10px; }
+    .info-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .coach-card {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Shared Rules & Footer */
+    .rules-box {
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .rules-box h3 { color: var(--navy); font-weight: 900; margin-bottom: 10px; }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .rule-item {
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-inline-start: 4px solid var(--aqua);
+    }
+
+    footer {
+      margin-top: 34px;
+      background: var(--navy);
+      color: #fff;
+      padding: 26px 20px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+    footer a { color: var(--gold); font-weight: 800; text-decoration: none; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="images/logo.png" alt="لوجو أكوا هاوس" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-title" id="brandTitle">أكوا هاوس — دار المياه</div>
+          <div class="brand-sub" id="brandSub">بوابة الأنشطة الرياضية والفنية</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="langToggle" class="pill-btn" type="button" aria-label="Change language">EN</button>
+        <button id="audioToggle" class="pill-btn muted" type="button" aria-label="تشغيل أو كتم الصوت">
+          <span id="audioIcon">🔇</span>
+          <span id="audioLabel">تشغيل</span>
+        </button>
+        <a class="btn-call" id="headerCallBtn" href="tel:01020984368">اتصل بالفندق: ٠١٠٢٠٩٨٤٣٦٨</a>
+      </div>
+    </div>
+  </header>
+
+  <audio id="bgMusic" src="audio/lobby-music.mp3" loop preload="metadata"></audio>
+
+  <main>
+    <p class="motto-line" id="mottoLine">اكتشف شغفك.. <span>اختار نشاطك</span> وابدأ رحلتك في أكوا هاوس</p>
+
+    <!-- Grid View -->
+    <section id="gridView" class="activities-grid" aria-label="قائمة الأنشطة"></section>
+
+    <!-- Detail View -->
+    <section id="detailView" aria-label="تفاصيل النشاط">
+      <div class="back-bar">
+        <button id="backBtn" class="btn-back" type="button">← العودة لجميع الأنشطة</button>
+      </div>
+
+      <div class="slider-box" id="sliderBox"></div>
+
+      <div class="detail-panel">
+        <div class="detail-head">
+          <h2 id="detailTitle"></h2>
+          <a id="hotelBookBtn" class="btn-call" href="tel:01020984368">حجز واستفسار: ٠١٠٢٠٩٨٤٣٦٨</a>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="calc" id="tabBtnCalc" type="button">احسب اشتراكك 🧮</button>
+          <button class="tab-btn" data-tab="prices" id="tabBtnPrices" type="button">جدول الأسعار</button>
+          <button class="tab-btn" data-tab="schedule" id="tabBtnSchedule" type="button">المواعيد</button>
+          <button class="tab-btn" data-tab="coaches" id="tabBtnCoaches" type="button">الكباتن والتواصل</button>
+        </div>
+
+        <!-- Calculator Tab -->
+        <div id="tab-calc">
+          <div class="calc-card">
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for="calcPlan" id="lblPlan">الفئة / الباقة</label>
+                <select id="calcPlan"></select>
+              </div>
+              <div class="calc-field">
+                <label for="calcNat" id="lblNat">الجنسية</label>
+                <select id="calcNat">
+                  <option value="eg">مصريين</option>
+                  <option value="nonEg">غير مصريين</option>
+                </select>
+              </div>
+              <div class="calc-field" id="calcCatWrap">
+                <label for="calcCat" id="lblCat">الصفة (للمصريين)</label>
+                <select id="calcCat">
+                  <option value="civil">مدني</option>
+                  <option value="mil">عسكري / عضو دار</option>
+                  <option value="officer">ضباط السلاح (خصم ٢٥٪)</option>
+                </select>
+              </div>
+              <div class="calc-field" id="calcSibWrap">
+                <label for="calcSib" id="lblSib">عدد المشتركين / الأخوات</label>
+                <select id="calcSib">
+                  <option value="1">طفل واحد</option>
+                  <option value="2">٢ أخوات</option>
+                  <option value="3">٣ أخوات</option>
+                  <option value="4">٤ أخوات</option>
+                </select>
+              </div>
+              <div class="calc-field" id="calcDurationWrap">
+                <label for="calcDuration" id="lblDur">مدة الاشتراك</label>
+                <select id="calcDuration">
+                  <option value="full">شهر كامل</option>
+                  <option value="half">نصف شهر (+٥٠ ج بدون خصم أخوات)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-result">
+              <div>
+                <div style="font-size:0.9rem;font-weight:700;" id="lblTotalTitle">الإجمالي التقديري للاشتراك</div>
+                <div class="calc-note" id="calcBreakdown"></div>
+              </div>
+              <div class="calc-total" id="calcTotal">٠ ج</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-prices" style="display:none;">
+          <div class="filters-row">
+            <div class="toggle-group" id="natToggle">
+              <button class="toggle-btn active" data-nat="eg" id="tglEg" type="button">مصريين</button>
+              <button class="toggle-btn" data-nat="nonEg" id="tglNonEg" type="button">غير مصريين</button>
+            </div>
+            <div class="toggle-group" id="catToggle">
+              <button class="toggle-btn active" data-cat="civil" id="tglCivil" type="button">مدني</button>
+              <button class="toggle-btn" data-cat="mil" id="tglMil" type="button">عسكري / عضو دار</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="pricesContent"></div>
+        </div>
+
+        <div id="tab-schedule" style="display:none;">
+          <ul class="info-list" id="scheduleContent"></ul>
+        </div>
+
+        <div id="tab-coaches" style="display:none;">
+          <div id="coachesContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Discounts & Policies -->
+    <section class="rules-box">
+      <h3 id="rulesTitle">الخصومات والشروط العامة لجميع الأنشطة</h3>
+      <div class="rules-grid" id="rulesGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="footerAddr"><strong>فندق أكوا هاوس — دار المياه</strong> | مدينة نصر، شارع حسن المأمون بجوار مدرسة المنهل</div>
+    <div class="footer-links">
+      <a href="tel:01020984368" id="footerMob">موبايل: ٠١٠٢٠٩٨٤٣٦٨</a>
+      <a href="tel:0224719447" id="footerLand">أرضي: ٢٤٧١٩٤٤٧</a>
+      <a href="https://maps.app.goo.gl/FgqrSXnVtXRjqWDA8" target="_blank" rel="noopener" id="footerMap">الموقع على خرائط جوجل</a>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = 'ar';
+    const toArDigits = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const fmtNum = n => currentLang === 'ar' ? toArDigits(n) : String(n);
+    const fmtEGP = n => currentLang === 'ar' ? (toArDigits(Math.round(n)) + ' ج') : (Math.round(n) + ' EGP');
+
+    const UI = {
+      ar: {
+        title: 'أنشطة أكوا هاوس — دار المياه | بوابة الأكاديميات',
+        brandTitle: 'أكوا هاوس — دار المياه',
+        brandSub: 'بوابة الأنشطة الرياضية والفنية',
+        langBtn: 'EN',
+        play: 'تشغيل',
+        mute: 'كتم',
+        noAudio: 'لا يوجد ملف',
+        callHotel: 'اتصل بالفندق: ٠١٠٢٠٩٨٤٣٦٨',
+        bookHotel: 'حجز واستفسار: ٠١٠٢٠٩٨٤٣٦٨',
+        motto: 'اكتشف شغفك.. <span>اختار نشاطك</span> وابدأ رحلتك في أكوا هاوس',
+        cardCta: 'عرض الأسعار والآلة الحاسبة',
+        arrow: '←',
+        back: '← العودة لجميع الأنشطة',
+        activityPrefix: 'نشاط ',
+        tabCalc: 'احسب اشتراكك 🧮',
+        tabPrices: 'جدول الأسعار',
+        tabSchedule: 'المواعيد',
+        tabCoaches: 'الكباتن والتواصل',
+        lblPlan: 'الفئة / الباقة',
+        lblNat: 'الجنسية',
+        optEg: 'مصريين',
+        optNonEg: 'غير مصريين',
+        lblCat: 'الصفة (للمصريين)',
+        optCivil: 'مدني',
+        optMil: 'عسكري / عضو دار',
+        optOfficer: 'ضباط السلاح (خصم ٢٥٪)',
+        lblSib: 'عدد المشتركين / الأخوات',
+        sibOpts: ['طفل واحد', '٢ أخوات', '٣ أخوات', '٤ أخوات'],
+        lblDur: 'مدة الاشتراك',
+        optFull: 'شهر كامل',
+        optHalf: 'نصف شهر (+٥٠ ج بدون خصم أخوات)',
+        lblTotalTitle: 'الإجمالي التقديري للاشتراك',
+        tblItem: 'البيان / الفئة',
+        tblPrice: 'السعر',
+        callCoach: 'اتصل بالكابتن: ',
+        rulesTitle: 'الخصومات والشروط العامة لجميع الأنشطة',
+        rules: [
+          '<strong>خصم الأخوات:</strong> ١٠٪ للثاني، ١٢٪ للثالث، ١٥٪ للرابع.',
+          '<strong>عسكريين / عضو دار:</strong> خصم ١٠٪ | <strong>ضباط السلاح:</strong> خصم ٢٥٪.',
+          '<strong>نصف الشهر:</strong> زيادة ٥٠ ج على نصف الشهر الأساسي في أول الشهر.',
+          '<strong>الاستثناءات والإقامة:</strong> لا خصم أخوات في البرايفت أو نصف الشهر، ولغير المصريين يشترط إقامة سارية.'
+        ],
+        footerAddr: '<strong>فندق أكوا هاوس — دار المياه</strong> | مدينة نصر، شارع حسن المأمون بجوار مدرسة المنهل',
+        footerMob: 'موبايل: ٠١٠٢٠٩٨٤٣٦٨',
+        footerLand: 'أرضي: ٢٤٧١٩٤٤٧',
+        footerMap: 'الموقع على خرائط جوجل'
+      },
+      en: {
+        title: 'Aqua House Activities — Dar Al-Miah | Academies Portal',
+        brandTitle: 'Aqua House — Dar Al-Miah',
+        brandSub: 'Sports & Arts Activities Portal',
+        langBtn: 'عربي',
+        play: 'Play',
+        mute: 'Mute',
+        noAudio: 'No file',
+        callHotel: 'Call Hotel: 01020984368',
+        bookHotel: 'Book & Inquire: 01020984368',
+        motto: 'Discover your passion.. <span>choose your activity</span> and start your journey at Aqua House',
+        cardCta: 'View Prices & Calculator',
+        arrow: '→',
+        back: '→ Back to All Activities',
+        activityPrefix: '',
+        tabCalc: 'Calculator 🧮',
+        tabPrices: 'Price Table',
+        tabSchedule: 'Schedule',
+        tabCoaches: 'Coaches & Contact',
+        lblPlan: 'Category / Package',
+        lblNat: 'Nationality',
+        optEg: 'Egyptians',
+        optNonEg: 'Non-Egyptians',
+        lblCat: 'Status (Egyptians)',
+        optCivil: 'Civilian',
+        optMil: 'Military / Club Member',
+        optOfficer: 'Army Officers (25% Off)',
+        lblSib: 'Number of Siblings',
+        sibOpts: ['1 Child', '2 Siblings', '3 Siblings', '4 Siblings'],
+        lblDur: 'Duration',
+        optFull: 'Full Month',
+        optHalf: 'Half Month (+50 EGP, no sibling discount)',
+        lblTotalTitle: 'Estimated Total Subscription',
+        tblItem: 'Category / Item',
+        tblPrice: 'Price',
+        callCoach: 'Call Coach: ',
+        rulesTitle: 'Discounts & General Policies',
+        rules: [
+          '<strong>Sibling Discount:</strong> 10% for 2nd, 12% for 3rd, 15% for 4th.',
+          '<strong>Military / Member:</strong> 10% Off | <strong>Army Officers:</strong> 25% Off.',
+          '<strong>Half Month:</strong> +50 EGP added to the base half-month rate at the start of the month.',
+          '<strong>Exceptions & Residency:</strong> No sibling discount on private or half-month; valid residency required for non-Egyptians.'
+        ],
+        footerAddr: '<strong>Aqua House Hotel — Dar Al-Miah</strong> | Nasr City, Hassan El-Maamoun St. next to Al-Manhal School',
+        footerMob: 'Mobile: 01020984368',
+        footerLand: 'Landline: 24719447',
+        footerMap: 'Location on Google Maps'
+      }
+    };
+
+    const ACTIVITIES = [
+      {
+        id: 'swimming',
+        name: { ar: 'السباحة', en: 'Swimming' },
+        cover: 'images/swimming-cover.jpg',
+        slides: ['images/swimming-1.jpg', 'images/swimming-2.jpg', 'images/swimming-3.jpg'],
+        summaryCoach: { ar: 'ك/ محمد شعبان • ك/ رفاعي • ك/ أحمد رضا', en: 'C/ Mohamed Shaaban • C/ Refaey • C/ Ahmed Reda' },
+        summaryTime: { ar: 'مدارس ٣–١١ م | تجهيزي حسب الكابتن | حرة ٩ ص–٢ م', en: 'Schools 3–11 PM | Prep by Coach | Free 9 AM–2 PM' },
+        coaches: [
+          { name: { ar: 'ك/ محمد شعبان', en: 'C/ Mohamed Shaaban' }, phone: '01270856191', note: { ar: 'مدارس: السبت–الثلاثاء (٣–١١ م) | تجهيزي: السبت–الثلاثاء–الجمعة (٧–٩ م)', en: 'Schools: Sat–Tue (3–11 PM) | Prep: Sat–Tue–Fri (7–9 PM)' } },
+          { name: { ar: 'ك/ رفاعي', en: 'C/ Refaey' }, phone: '01090927173', note: { ar: 'مدارس: الأحد–الخميس (٣–١١ م) | تجهيزي: الأحد–الخميس–الجمعة (٩–١١ م)', en: 'Schools: Sun–Thu (3–11 PM) | Prep: Sun–Thu–Fri (9–11 PM)' } },
+          { name: { ar: 'ك/ أحمد رضا', en: 'C/ Ahmed Reda' }, phone: '0128896572', note: { ar: 'مدارس: الاثنين–الأربعاء (٣–١١ م) | تجهيزي: الاثنين–الأربعاء–الجمعة (٥–٧ م)', en: 'Schools: Mon–Wed (3–11 PM) | Prep: Mon–Wed–Fri (5–7 PM)' } }
+        ],
+        schedule: {
+          ar: [
+            'المدارس: يومياً من ٣:٠٠ عصراً إلى ١١:٠٠ مساءً (ويُحدد الموعد الدقيق مع الكابتن).',
+            'التجهيزي: تُحدد المواعيد بالاتفاق المباشر مع الكابتن.',
+            'البرايفت: يُحدد بالاتفاق المباشر مع الكابتن (لا يوجد خصم على الأخوات).',
+            'السباحة الحرة: يومياً من ٩:٠٠ ص إلى ٢:٠٠ ظ | الجمعة من ٩:٠٠ ص إلى ٧:٠٠ م (١٥٠ ج مصريين / ٢٠٠ ج غير مصريين).'
+          ],
+          en: [
+            'Schools: Daily from 3:00 PM to 11:00 PM (exact slot arranged with the coach).',
+            'Prep: Schedules are arranged directly with the coach.',
+            'Private: Arranged directly with the coach (no sibling discount).',
+            'Free Swimming: Daily 9:00 AM–2:00 PM | Friday 9:00 AM–7:00 PM (150 EGP Egyptians / 200 EGP Non-Egyptians).'
+          ]
+        },
+        calcPlans: [
+          { id: 'school', name: { ar: 'مدارس (شهري)', en: 'Schools (Monthly)' }, eg: { civil: [800, 1520, 2225, 2905], mil: [720, 1370, 2000, 2615] }, nonEg: [1200, 2280, 3335, 4355], allowHalf: true, allowSib: true },
+          { id: 'prep', name: { ar: 'تجهيزي (شهري)', en: 'Prep (Monthly)' }, eg: { civil: [950, 1805, 2640, 3450], mil: [855, 1625, 2375, 3105] }, nonEg: [1500, 2850, 4170, 5445], allowHalf: true, allowSib: true },
+          { id: 'priv1', name: { ar: 'برايفت (طفل واحد)', en: 'Private (1 Child)' }, eg: { civil: [2500], mil: [2500] }, nonEg: [3000], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 'priv2', name: { ar: 'برايفت (٢ طفل)', en: 'Private (2 Children)' }, eg: { civil: [3000], mil: [3000] }, nonEg: [3500], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 'single_school', name: { ar: 'حصة فردي (مدارس)', en: 'Single Session (Schools)' }, eg: { civil: [200], mil: [200] }, nonEg: [300], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 'single_priv', name: { ar: 'حصة فردي (برايفت)', en: 'Single Session (Private)' }, eg: { civil: [400], mil: [400] }, nonEg: [500], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 'free', name: { ar: 'سباحة حرة (للفرد)', en: 'Free Swimming (Per Person)' }, eg: { civil: [150], mil: [150] }, nonEg: [200], allowHalf: false, allowSib: false, noOfficerDisc: true }
+        ],
+        prices: {
+          eg: {
+            civil: [
+              ['مدارس — طفل واحد', '٨٠٠ ج'], ['مدارس — ٢ أخوات', '١٥٢٠ ج'], ['مدارس — ٣ أخوات', '٢٢٢٥ ج'], ['مدارس — ٤ أخوات', '٢٩٠٥ ج'],
+              ['تجهيزي — طفل واحد', '٩٥٠ ج'], ['تجهيزي — ٢ أخوات', '١٨٠٥ ج'], ['تجهيزي — ٣ أخوات', '٢٦٤٠ ج'], ['تجهيزي — ٤ أخوات', '٣٤٥٠ ج'],
+              ['برايفت — طفل واحد', '٢٥٠٠ ج'], ['برايفت — ٢ طفل', '٣٠٠٠ ج'],
+              ['حصة فردي (مدارس / برايفت)', '٢٠٠ ج / ٤٠٠ ج'], ['سباحة حرة', '١٥٠ ج']
+            ],
+            mil: [
+              ['مدارس — طفل واحد', '٧٢٠ ج'], ['مدارس — ٢ أخوات', '١٣٧٠ ج'], ['مدارس — ٣ أخوات', '٢٠٠٠ ج'], ['مدارس — ٤ أخوات', '٢٦١٥ ج'],
+              ['تجهيزي — طفل واحد', '٨٥٥ ج'], ['تجهيزي — ٢ أخوات', '١٦٢٥ ج'], ['تجهيزي — ٣ أخوات', '٢٣٧٥ ج'], ['تجهيزي — ٤ أخوات', '٣١٠٥ ج'],
+              ['برايفت — طفل واحد', '٢٥٠٠ ج'], ['برايفت — ٢ طفل', '٣٠٠٠ ج'],
+              ['حصة فردي (مدارس / برايفت)', '٢٠٠ ج / ٤٠٠ ج'], ['سباحة حرة', '١٥٠ ج']
+            ]
+          },
+          nonEg: [
+            ['مدارس — طفل واحد', '١٢٠٠ ج'], ['مدارس — ٢ أخوات', '٢٢٨٠ ج'], ['مدارس — ٣ أخوات', '٣٣٣٥ ج'], ['مدارس — ٤ أخوات', '٤٣٥٥ ج'],
+            ['تجهيزي — طفل واحد', '١٥٠٠ ج'], ['تجهيزي — ٢ أخوات', '٢٨٥٠ ج'], ['تجهيزي — ٣ أخوات', '٤١٧٠ ج'], ['تجهيزي — ٤ أخوات', '٥٤٤٥ ج'],
+            ['برايفت — طفل واحد', '٣٠٠٠ ج'], ['برايفت — ٢ طفل', '٣٥٠٠ ج'],
+            ['حصة فردي (مدارس / برايفت)', '٣٠٠ ج / ٥٠٠ ج'], ['سباحة حرة', '٢٠٠ ج']
+          ]
+        }
+      },
+      {
+        id: 'gymnastics',
+        name: { ar: 'الجمباز', en: 'Gymnastics' },
+        cover: 'images/gymnastics-cover.jpg',
+        slides: ['images/gymnastics-1.jpg', 'images/gymnastics-2.jpg', 'images/gymnastics-3.jpg'],
+        summaryCoach: { ar: 'ك/ أحمد بدر', en: 'C/ Ahmed Badr' },
+        summaryTime: { ar: 'سبت–إثنين–أربعاء ٥–٩ م | أحد–ثلاثاء–خميس ٥–١٠ م', en: 'Sat–Mon–Wed 5–9 PM | Sun–Tue–Thu 5–10 PM' },
+        coaches: [
+          { name: { ar: 'ك/ أحمد بدر', en: 'C/ Ahmed Badr' }, phone: '01063123511', note: { ar: 'التحديد النهائي للمواعيد حسب مستوى المتدرب', en: 'Final time slot set based on trainee level' } }
+        ],
+        schedule: {
+          ar: [
+            'السبت – الاثنين – الأربعاء: من ٥:٠٠ إلى ٩:٠٠ مساءً.',
+            'الأحد – الثلاثاء – الخميس: من ٥:٠٠ إلى ١٠:٠٠ مساءً.',
+            'يتم تحديد الموعد النهائي مع الكابتن بناءً على مستوى المتدرب.'
+          ],
+          en: [
+            'Sat – Mon – Wed: 5:00 PM to 9:00 PM.',
+            'Sun – Tue – Thu: 5:00 PM to 10:00 PM.',
+            'Final time slot arranged with the coach based on trainee level.'
+          ]
+        },
+        calcPlans: [
+          { id: 'school', name: { ar: 'مدارس (شهري)', en: 'Schools (Monthly)' }, baseEg: 650, baseNonEg: 850, allowHalf: true, allowSib: true, formula: true },
+          { id: 'star1', name: { ar: 'ستار ١ (شهري)', en: 'Star 1 (Monthly)' }, baseEg: 750, baseNonEg: 950, allowHalf: true, allowSib: true, formula: true },
+          { id: 'star2', name: { ar: 'ستار ٢ (شهري)', en: 'Star 2 (Monthly)' }, baseEg: 850, baseNonEg: 1100, allowHalf: true, allowSib: true, formula: true },
+          { id: 'prep', name: { ar: 'تجهيزي فريق (شهري)', en: 'Team Prep (Monthly)' }, baseEg: 1500, baseNonEg: 1600, allowHalf: true, allowSib: true, formula: true },
+          { id: 't78', name: { ar: 'فريق تحت ٧–٨ سنوات (شهري)', en: 'Team U-7/8 (Monthly)' }, baseEg: 1650, baseNonEg: 1800, allowHalf: true, allowSib: true, formula: true },
+          { id: 't911', name: { ar: 'فريق تحت ٩–١٠–١١ سنوات (شهري)', en: 'Team U-9/10/11 (Monthly)' }, baseEg: 1850, baseNonEg: 2000, allowHalf: true, allowSib: true, formula: true },
+          { id: 't1214', name: { ar: 'فريق تحت ١٢–١٤ سنة (شهري)', en: 'Team U-12/14 (Monthly)' }, baseEg: 2000, baseNonEg: 2200, allowHalf: true, allowSib: true, formula: true },
+          { id: 'art6', name: { ar: 'فريق فني تحت ٦ سنوات (شهري)', en: 'Artistic U-6 (Monthly)' }, baseEg: 1650, baseNonEg: 1800, allowHalf: true, allowSib: true, formula: true },
+          { id: 'art7', name: { ar: 'فريق فني تحت ٧ سنوات (شهري)', en: 'Artistic U-7 (Monthly)' }, baseEg: 1850, baseNonEg: 2000, allowHalf: true, allowSib: true, formula: true },
+          { id: 'art8', name: { ar: 'فريق فني تحت ٨ سنوات (شهري)', en: 'Artistic U-8 (Monthly)' }, baseEg: 2000, baseNonEg: 2200, allowHalf: true, allowSib: true, formula: true },
+          { id: 'priv', name: { ar: 'برايفت (شهري)', en: 'Private (Monthly)' }, baseEg: 2500, baseNonEg: 2700, allowHalf: false, allowSib: false, noOfficerDisc: true, formula: true }
+        ],
+        prices: {
+          eg: {
+            civil: [
+              ['مدارس', '٦٥٠ ج شهري / ٧٠ ج حصة'], ['ستار ١', '٧٥٠ ج شهري / ٨٠ ج حصة'],
+              ['ستار ٢', '٨٥٠ ج شهري / ٩٠ ج حصة'], ['تجهيزي فريق', '١٥٠٠ ج شهري / ٢٠٠ ج حصة'],
+              ['فريق تحت ٧–٨ سنوات', '١٦٥٠ ج شهري / ٢٥٠ ج حصة'], ['فريق تحت ٩–١٠–١١ سنوات', '١٨٥٠ ج شهري / ٢٥٠ ج حصة'],
+              ['فريق تحت ١٢–١٤ سنة', '٢٠٠٠ ج شهري / ٢٥٠ ج حصة'], ['فريق فني تحت ٦ سنوات', '١٦٥٠ ج شهري / ٢٠٠ ج حصة'],
+              ['فريق فني تحت ٧ سنوات', '١٨٥٠ ج شهري / ٢٠٠ ج حصة'], ['فريق فني تحت ٨ سنوات', '٢٠٠٠ ج شهري / ٢٠٠ ج حصة'],
+              ['برايفت', '٢٥٠٠ ج شهري / ١٠٠ ج حصة']
+            ],
+            mil: [
+              ['مدارس', '٦٥٠ ج شهري / ٧٠ ج حصة'], ['ستار ١', '٧٥٠ ج شهري / ٨٠ ج حصة'],
+              ['ستار ٢', '٨٥٠ ج شهري / ٩٠ ج حصة'], ['تجهيزي فريق', '١٥٠٠ ج شهري / ٢٠٠ ج حصة'],
+              ['فريق تحت ٧–٨ سنوات', '١٦٥٠ ج شهري / ٢٥٠ ج حصة'], ['فريق تحت ٩–١٠–١١ سنوات', '١٨٥٠ ج شهري / ٢٥٠ ج حصة'],
+              ['فريق تحت ١٢–١٤ سنة', '٢٠٠٠ ج شهري / ٢٥٠ ج حصة'], ['فريق فني تحت ٦ سنوات', '١٦٥٠ ج شهري / ٢٠٠ ج حصة'],
+              ['فريق فني تحت ٧ سنوات', '١٨٥٠ ج شهري / ٢٠٠ ج حصة'], ['فريق فني تحت ٨ سنوات', '٢٠٠٠ ج شهري / ٢٥٠ ج حصة'],
+              ['برايفت', '٢٥٠٠ ج شهري / ١٠٠ ج حصة']
+            ]
+          },
+          nonEg: [
+            ['مدارس', '٨٥٠ ج شهري / ٩٠ ج حصة'], ['ستار ١', '٩٥٠ ج شهري / ١٠٠ ج حصة'],
+            ['ستار ٢', '١١٠٠ ج شهري / ١٢٠ ج حصة'], ['تجهيزي فريق', '١٦٠٠ ج شهري / ٢٥٠ ج حصة'],
+            ['فريق تحت ٧–٨ سنوات', '١٨٠٠ ج شهري / ٣٠٠ ج حصة'], ['فريق تحت ٩–١٠–١١ سنوات', '٢٠٠٠ ج شهري / ٢٥٠ ج حصة'],
+            ['فريق تحت ١٢–١٤ سنة', '٢٢٠٠ ج شهري / ٢٥٠ ج حصة'], ['فريق فني تحت ٦ سنوات', '١٨٠٠ ج شهري / ٢٢٠ ج حصة'],
+            ['فريق فني تحت ٧ سنوات', '٢٠٠٠ ج شهري / ٢٥٠ ج حصة'], ['فريق فني تحت ٨ سنوات', '٢٢٠٠ ج شهري / ٢٧٠ ج حصة'],
+            ['برايفت', '٢٧٠٠ ج شهري / ١٥٠ ج حصة']
+          ]
+        }
+      },
+      {
+        id: 'kungfu',
+        name: { ar: 'الكونغ فو', en: 'Kung Fu' },
+        cover: 'images/kungfu-cover.jpg',
+        slides: ['images/kungfu-1.jpg', 'images/kungfu-2.jpg', 'images/kungfu-3.jpg'],
+        summaryCoach: { ar: 'ك/ أحمد ماهر', en: 'C/ Ahmed Maher' },
+        summaryTime: { ar: 'الأحد – الأربعاء من ٥:٣٠ إلى ٨:٣٠ م', en: 'Sun – Wed 5:30–8:30 PM' },
+        coaches: [
+          { name: { ar: 'ك/ أحمد ماهر', en: 'C/ Ahmed Maher' }, phone: '01004083707', note: { ar: 'مواعيد التدريب: الأحد – الأربعاء', en: 'Training: Sun – Wed' } }
+        ],
+        schedule: { ar: ['الأحد – الأربعاء: من ٥:٣٠ إلى ٨:٣٠ مساءً.'], en: ['Sun – Wed: 5:30 PM to 8:30 PM.'] },
+        calcPlans: [
+          { id: 'monthly', name: { ar: 'اشتراك شهري', en: 'Monthly Subscription' }, eg: { civil: [500, 950, 1390, 1815], mil: [450, 855, 1250, 1635] }, nonEg: [700, 1330, 1945, 2540], allowHalf: true, allowSib: true },
+          { id: 'single', name: { ar: 'حصة فردي', en: 'Single Session' }, eg: { civil: [100], mil: [100] }, nonEg: [175], allowHalf: false, allowSib: false, noOfficerDisc: true }
+        ],
+        prices: {
+          eg: {
+            civil: [['طفل واحد', '٥٠٠ ج'], ['٢ أخوات', '٩٥٠ ج'], ['٣ أخوات', '١٣٩٠ ج'], ['٤ أخوات', '١٨١٥ ج'], ['حصة فردي', '١٠٠ ج']],
+            mil: [['طفل واحد', '٤٥٠ ج'], ['٢ أخوات', '٨٥٥ ج'], ['٣ أخوات', '١٢٥٠ ج'], ['٤ أخوات', '١٦٣٥ ج'], ['حصة فردي', '١٠٠ ج']]
+          },
+          nonEg: [['طفل واحد', '٧٠٠ ج'], ['٢ أخوات', '١٣٣٠ ج'], ['٣ أخوات', '١٩٤٥ ج'], ['٤ أخوات', '٢٥٤٠ ج'], ['حصة فردي', '١٧٥ ج']]
+        }
+      },
+      {
+        id: 'karate',
+        name: { ar: 'الكاراتيه', en: 'Karate' },
+        cover: 'images/karate-cover.jpg',
+        slides: ['images/karate-1.jpg', 'images/karate-2.jpg', 'images/karate-3.jpg'],
+        summaryCoach: { ar: 'ك/ إبراهيم', en: 'C/ Ibrahim' },
+        summaryTime: { ar: 'السبت – الأربعاء من ٥:٠٠ إلى ٧:٠٠ م', en: 'Sat – Wed 5:00–7:00 PM' },
+        coaches: [
+          { name: { ar: 'ك/ إبراهيم', en: 'C/ Ibrahim' }, phone: '01112132222', note: { ar: 'مواعيد التدريب: السبت – الأربعاء', en: 'Training: Sat – Wed' } }
+        ],
+        schedule: { ar: ['السبت – الأربعاء: من ٥:٠٠ إلى ٧:٠٠ مساءً.'], en: ['Sat – Wed: 5:00 PM to 7:00 PM.'] },
+        calcPlans: [
+          { id: 'monthly', name: { ar: 'اشتراك شهري', en: 'Monthly Subscription' }, eg: { civil: [450, 855, 1250, 1635], mil: [405, 770, 1125, 1470] }, nonEg: [700, 1330, 1945, 2540], allowHalf: true, allowSib: true },
+          { id: 'single', name: { ar: 'حصة فردي', en: 'Single Session' }, eg: { civil: [100], mil: [100] }, nonEg: [175], allowHalf: false, allowSib: false, noOfficerDisc: true }
+        ],
+        prices: {
+          eg: {
+            civil: [['طفل واحد', '٤٥٠ ج'], ['٢ أخوات', '٨٥٥ ج'], ['٣ أخوات', '١٢٥٠ ج'], ['٤ أخوات', '١٦٣٥ ج'], ['حصة فردي', '١٠٠ ج']],
+            mil: [['طفل واحد', '٤٠٥ ج'], ['٢ أخوات', '٧٧٠ ج'], ['٣ أخوات', '١١٢٥ ج'], ['٤ أخوات', '١٤٧٠ ج'], ['حصة فردي', '١٠٠ ج']]
+          },
+          nonEg: [['طفل واحد', '٧٠٠ ج'], ['٢ أخوات', '١٣٣٠ ج'], ['٣ أخوات', '١٩٤٥ ج'], ['٤ أخوات', '٢٥٤٠ ج'], ['حصة فردي', '١٧٥ ج']]
+        }
+      },
+      {
+        id: 'taekwondo',
+        name: { ar: 'التايكوندو', en: 'Taekwondo' },
+        cover: 'images/taekwondo-cover.jpg',
+        slides: ['images/taekwondo-1.jpg', 'images/taekwondo-2.jpg', 'images/taekwondo-3.jpg'],
+        summaryCoach: { ar: 'ك/ سامح', en: 'C/ Sameh' },
+        summaryTime: { ar: 'الأحد – الخميس من ٦:٣٠ إلى ٧:٣٠ م', en: 'Sun – Thu 6:30–7:30 PM' },
+        coaches: [
+          { name: { ar: 'ك/ سامح', en: 'C/ Sameh' }, phone: '01114727272', note: { ar: 'مواعيد التدريب: الأحد – الخميس', en: 'Training: Sun – Thu' } }
+        ],
+        schedule: { ar: ['الأحد – الخميس: من ٦:٣٠ إلى ٧:٣٠ مساءً.'], en: ['Sun – Thu: 6:30 PM to 7:30 PM.'] },
+        calcPlans: [
+          { id: 'new', name: { ar: 'جدد (شهري)', en: 'Beginners (Monthly)' }, eg: { civil: [450, 855, 1250, 1635], mil: [405, 770, 1125, 1470] }, nonEg: [700, 1330, 1945, 2540], allowHalf: true, allowSib: true },
+          { id: 'prep', name: { ar: 'تجهيزي (شهري)', en: 'Prep (Monthly)' }, eg: { civil: [550, 1045, 1530, 2000], mil: [495, 940, 1380, 1800] }, nonEg: [800, 1520, 2225, 2905], allowHalf: true, allowSib: true },
+          { id: 'team', name: { ar: 'فرق (شهري)', en: 'Teams (Monthly)' }, eg: { civil: [650, 1235, 1810, 2365], mil: [585, 1110, 1630, 2125] }, nonEg: [900, 1710, 2500, 3265], allowHalf: true, allowSib: true },
+          { id: 's_new', name: { ar: 'حصة فردي (جدد)', en: 'Single Session (Beginners)' }, eg: { civil: [100], mil: [100] }, nonEg: [175], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 's_prep', name: { ar: 'حصة فردي (تجهيزي)', en: 'Single Session (Prep)' }, eg: { civil: [100], mil: [100] }, nonEg: [200], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 's_team', name: { ar: 'حصة فردي (فرق)', en: 'Single Session (Teams)' }, eg: { civil: [100], mil: [100] }, nonEg: [250], allowHalf: false, allowSib: false, noOfficerDisc: true }
+        ],
+        prices: {
+          eg: {
+            civil: [
+              ['جدد — طفل واحد / ٢ / ٣ / ٤ أخوات', '٤٥٠ / ٨٥٥ / ١٢٥٠ / ١٦٣٥ ج'],
+              ['تجهيزي — طفل واحد / ٢ / ٣ / ٤ أخوات', '٥٥٠ / ١٠٤٥ / ١٥٣٠ / ٢٠٠٠ ج'],
+              ['فرق — طفل واحد / ٢ / ٣ / ٤ أخوات', '٦٥٠ / ١٢٣٥ / ١٨١٠ / ٢٣٦٥ ج'],
+              ['حصة فردي', '١٠٠ ج']
+            ],
+            mil: [
+              ['جدد — طفل واحد / ٢ / ٣ / ٤ أخوات', '٤٠٥ / ٧٧٠ / ١١٢٥ / ١٤٧٠ ج'],
+              ['تجهيزي — طفل واحد / ٢ / ٣ / ٤ أخوات', '٤٩٥ / ٩٤٠ / ١٣٨٠ / ١٨٠٠ ج'],
+              ['فرق — طفل واحد / ٢ / ٣ / ٤ أخوات', '٥٨٥ / ١١١٠ / ١٦٣٠ / ٢١٢٥ ج'],
+              ['حصة فردي', '١٠٠ ج']
+            ]
+          },
+          nonEg: [
+            ['جدد — طفل واحد / ٢ / ٣ / ٤ أخوات', '٧٠٠ / ١٣٣٠ / ١٩٤٥ / ٢٥٤٠ ج'],
+            ['تجهيزي — طفل واحد / ٢ / ٣ / ٤ أخوات', '٨٠٠ / ١٥٢٠ / ٢٢٢٥ / ٢٩٠٥ ج'],
+            ['فرق — طفل واحد / ٢ / ٣ / ٤ أخوات', '٩٠٠ / ١٧١٠ / ٢٥٠٠ / ٣٢٦٥ ج'],
+            ['حصة فردي (جدد / تجهيزي / فرق)', '١٧٥ / ٢٠٠ / ٢٥٠ ج']
+          ]
+        }
+      },
+      {
+        id: 'fitness',
+        name: { ar: 'الفتنس', en: 'Fitness' },
+        cover: 'images/fitness-cover.jpg',
+        slides: ['images/fitness-1.jpg', 'images/fitness-2.jpg', 'images/fitness-3.jpg'],
+        summaryCoach: { ar: 'ك/ محمد شعبان', en: 'C/ Mohamed Shaaban' },
+        summaryTime: { ar: 'الاثنين–الأربعاء ٧:٠٠ م | الجمعة ٥:٠٠ م', en: 'Mon–Wed 7:00 PM | Fri 5:00 PM' },
+        coaches: [
+          { name: { ar: 'ك/ محمد شعبان', en: 'C/ Mohamed Shaaban' }, phone: '01270856191', note: { ar: 'نشاط مستقل عن الجمباز', en: 'Separate activity from Gymnastics' } }
+        ],
+        schedule: { ar: ['الاثنين – الأربعاء: الساعة ٧:٠٠ مساءً.', 'الجمعة: الساعة ٥:٠٠ مساءً.'], en: ['Mon – Wed: 7:00 PM.', 'Friday: 5:00 PM.'] },
+        calcPlans: [
+          { id: 'monthly', name: { ar: 'اشتراك شهري', en: 'Monthly Subscription' }, eg: { civil: [800, 1520, 2225, 2905], mil: [720, 1370, 2000, 2615] }, nonEg: [1100, 2090, 3060, 4000], allowHalf: true, allowSib: true },
+          { id: 'single', name: { ar: 'حصة فردي', en: 'Single Session' }, eg: { civil: [175], mil: [175] }, nonEg: [250], allowHalf: false, allowSib: false, noOfficerDisc: true }
+        ],
+        prices: {
+          eg: {
+            civil: [['طفل واحد', '٨٠٠ ج'], ['٢ أخوات', '١٥٢٠ ج'], ['٣ أخوات', '٢٢٢٥ ج'], ['٤ أخوات', '٢٩٠٥ ج'], ['حصة فردي', '١٧٥ ج']],
+            mil: [['طفل واحد', '٧٢٠ ج'], ['٢ أخوات', '١٣٧٠ ج'], ['٣ أخوات', '٢٠٠٠ ج'], ['٤ أخوات', '٢٦١٥ ج'], ['حصة فردي', '١٧٥ ج']]
+          },
+          nonEg: [['طفل واحد', '١١٠٠ ج'], ['٢ أخوات', '٢٠٩٠ ج'], ['٣ أخوات', '٣٠٦٠ ج'], ['٤ أخوات', '٤٠٠٠ ج'], ['حصة فردي', '٢٥٠ ج']]
+        }
+      },
+      {
+        id: 'drawing',
+        name: { ar: 'الرسم', en: 'Drawing' },
+        cover: 'images/drawing-cover.jpg',
+        slides: ['images/drawing-1.jpg', 'images/drawing-2.jpg', 'images/drawing-3.jpg'],
+        summaryCoach: { ar: 'ك/ دعاء', en: 'C/ Doaa' },
+        summaryTime: { ar: 'السبت ٣–٧ م | الثلاثاء–الخميس ٤–٧ م', en: 'Sat 3–7 PM | Tue–Thu 4–7 PM' },
+        coaches: [
+          { name: { ar: 'ك/ دعاء', en: 'C/ Doaa' }, phone: '01013088951', note: { ar: 'مواعيد التدريب: السبت والثلاثاء–الخميس', en: 'Training: Sat, Tue–Thu' } }
+        ],
+        schedule: { ar: ['السبت: من ٣:٠٠ إلى ٧:٠٠ مساءً.', 'الثلاثاء – الخميس: من ٤:٠٠ إلى ٧:٠٠ مساءً.'], en: ['Saturday: 3:00 PM to 7:00 PM.', 'Tue – Thu: 4:00 PM to 7:00 PM.'] },
+        calcPlans: [
+          { id: 'c8', name: { ar: '٨ حصص', en: '8 Sessions' }, eg: { civil: [1000, 1950, 2900, 2900], mil: [950, 1850, 2750, 2750] }, nonEg: [1500, 2950, 4400, 4400], allowHalf: false, allowSib: true, maxSib: 3 },
+          { id: 'c4', name: { ar: '٤ حصص', en: '4 Sessions' }, eg: { civil: [550, 1050, 1600, 1600], mil: [530, 1000, 1530, 1530] }, nonEg: [750, 1450, 2200, 2200], allowHalf: false, allowSib: true, maxSib: 3 },
+          { id: 'priv4', name: { ar: 'برايفت ٤ حصص', en: 'Private 4 Sessions' }, eg: { civil: [750], mil: [750] }, nonEg: [1000], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 'priv2', name: { ar: 'برايفت ٢ حصة', en: 'Private 2 Sessions' }, eg: { civil: [425], mil: [425] }, nonEg: [500], allowHalf: false, allowSib: false, noOfficerDisc: true },
+          { id: 'single', name: { ar: 'حصة فردي', en: 'Single Session' }, eg: { civil: [200], mil: [200] }, nonEg: [250], allowHalf: false, allowSib: false, noOfficerDisc: true }
+        ],
+        prices: {
+          eg: {
+            civil: [
+              ['٨ حصص', '١٠٠٠ ج'], ['٨ حصص (٢ أخوات)', '١٩٥٠ ج'], ['٨ حصص (٣ أخوات)', '٢٩٠٠ ج'],
+              ['٤ حصص', '٥٥٠ ج'], ['٤ حصص (٢ أخوات)', '١٠٥٠ ج'], ['٤ حصص (٣ أخوات)', '١٦٠٠ ج'],
+              ['حصة فردي / ٢ حصة فردي', '٢٠٠ ج / ٣٧٥ ج'],
+              ['برايفت (٤ / ٢ / ١ حصة)', '٧٥٠ / ٤٢٥ / ٢٧٥ ج']
+            ],
+            mil: [
+              ['٨ حصص', '٩٥٠ ج'], ['٨ حصص (٢ أخوات)', '١٨٥٠ ج'], ['٨ حصص (٣ أخوات)', '٢٧٥٠ ج'],
+              ['٤ حصص', '٥٣٠ ج'], ['٤ حصص (٢ أخوات)', '١٠٠٠ ج'], ['٤ حصص (٣ أخوات)', '١٥٣٠ ج'],
+              ['حصة فردي / ٢ حصة فردي', '٢٠٠ ج / ٣٧٥ ج'],
+              ['برايفت (٤ / ٢ / ١ حصة)', '٧٥٠ / ٤٢٥ / ٢٧٥ ج']
+            ]
+          },
+          nonEg: [
+            ['٨ حصص', '١٥٠٠ ج'], ['٤ حصص', '٧٥٠ ج'],
+            ['٢ أخوات (٨ حصص)', '٢٩٥٠ ج'], ['٣ أخوات (٨ حصص)', '٤٤٠٠ ج'],
+            ['٢ أخوات (٤ حصص)', '١٤٥٠ ج'], ['٣ أخوات (٤ حصص)', '٢٢٠٠ ج'],
+            ['٤ حصص برايفت', '١٠٠٠ ج'], ['حصة فردي / ٢ حصة', '٢٥٠ / ٥٠٠ ج']
+          ]
+        }
+      }
+    ];
+
+    const gridView = document.getElementById('gridView');
+    const detailView = document.getElementById('detailView');
+    const sliderBox = document.getElementById('sliderBox');
+
+    let currentActivity = null;
+    let currentNat = 'eg';
+    let currentCat = 'civil';
+    let slideTimer = null;
+    let slideIndex = 0;
+
+    function applyLanguage() {
+      const t = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.title;
+      document.getElementById('brandTitle').textContent = t.brandTitle;
+      document.getElementById('brandSub').textContent = t.brandSub;
+      document.getElementById('langToggle').textContent = t.langBtn;
+      document.getElementById('headerCallBtn').textContent = t.callHotel;
+      document.getElementById('hotelBookBtn').textContent = t.bookHotel;
+      document.getElementById('mottoLine').innerHTML = t.motto;
+      document.getElementById('backBtn').textContent = t.back;
+      document.getElementById('tabBtnCalc').textContent = t.tabCalc;
+      document.getElementById('tabBtnPrices').textContent = t.tabPrices;
+      document.getElementById('tabBtnSchedule').textContent = t.tabSchedule;
+      document.getElementById('tabBtnCoaches').textContent = t.tabCoaches;
+      document.getElementById('lblPlan').textContent = t.lblPlan;
+      document.getElementById('lblNat').textContent = t.lblNat;
+      document.getElementById('calcNat').options[0].textContent = t.optEg;
+      document.getElementById('calcNat').options[1].textContent = t.optNonEg;
+      document.getElementById('lblCat').textContent = t.lblCat;
+      document.getElementById('calcCat').options[0].textContent = t.optCivil;
+      document.getElementById('calcCat').options[1].textContent = t.optMil;
+      document.getElementById('calcCat').options[2].textContent = t.optOfficer;
+      document.getElementById('lblSib').textContent = t.lblSib;
+      Array.from(document.getElementById('calcSib').options).forEach((o, i) => o.textContent = t.sibOpts[i]);
+      document.getElementById('lblDur').textContent = t.lblDur;
+      document.getElementById('calcDuration').options[0].textContent = t.optFull;
+      document.getElementById('calcDuration').options[1].textContent = t.optHalf;
+      document.getElementById('lblTotalTitle').textContent = t.lblTotalTitle;
+      document.getElementById('tglEg').textContent = t.optEg;
+      document.getElementById('tglNonEg').textContent = t.optNonEg;
+      document.getElementById('tglCivil').textContent = t.optCivil;
+      document.getElementById('tglMil').textContent = t.optMil;
+      document.getElementById('rulesTitle').textContent = t.rulesTitle;
+      document.getElementById('rulesGrid').innerHTML = t.rules.map(r => `<div class="rule-item">${r}</div>`).join('');
+      document.getElementById('footerAddr').innerHTML = t.footerAddr;
+      document.getElementById('footerMob').textContent = t.footerMob;
+      document.getElementById('footerLand').textContent = t.footerLand;
+      document.getElementById('footerMap').textContent = t.footerMap;
+
+      if (!isPlaying && document.getElementById('audioLabel').textContent !== UI.ar.noAudio && document.getElementById('audioLabel').textContent !== UI.en.noAudio) {
+        document.getElementById('audioLabel').textContent = t.play;
+      } else if (isPlaying) {
+        document.getElementById('audioLabel').textContent = t.mute;
+      }
+
+      renderGrid();
+      if (currentActivity) {
+        document.getElementById('detailTitle').textContent = t.activityPrefix + currentActivity.name[currentLang];
+        const planSel = document.getElementById('calcPlan');
+        const oldIdx = planSel.value || 0;
+        planSel.innerHTML = currentActivity.calcPlans.map((p, i) => `<option value="${i}">${p.name[currentLang]}</option>`).join('');
+        planSel.value = oldIdx;
+        calculatePrice();
+        renderPrices();
+        renderSchedule();
+        renderCoaches();
+      }
+    }
+
+    function renderGrid() {
+      const t = UI[currentLang];
+      gridView.innerHTML = ACTIVITIES.map(act => `
+        <article class="activity-card" onclick="openActivity('${act.id}')">
+          <img class="card-cover" src="${act.cover}" alt="${act.name[currentLang]}" onerror="this.style.background='#d9eff6'" />
+          <div class="card-body">
+            <div class="card-title">${act.name[currentLang]}</div>
+            <div class="card-coach">${act.summaryCoach[currentLang]}</div>
+            <div class="card-time">${act.summaryTime[currentLang]}</div>
+            <div class="card-cta"><span>${t.cardCta}</span><span>${t.arrow}</span></div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openActivity(id) {
+      currentActivity = ACTIVITIES.find(a => a.id === id);
+      if (!currentActivity) return;
+      gridView.style.display = 'none';
+      detailView.style.display = 'block';
+      document.getElementById('detailTitle').textContent = UI[currentLang].activityPrefix + currentActivity.name[currentLang];
+
+      setupSlider(currentActivity.slides);
+      setupCalculator();
+      switchTab('calc');
+      renderPrices();
+      renderSchedule();
+      renderCoaches();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setupCalculator() {
+      const planSel = document.getElementById('calcPlan');
+      planSel.innerHTML = currentActivity.calcPlans.map((p, i) => `<option value="${i}">${p.name[currentLang]}</option>`).join('');
+      document.getElementById('calcNat').value = 'eg';
+      document.getElementById('calcCat').value = 'civil';
+      document.getElementById('calcSib').value = '1';
+      document.getElementById('calcDuration').value = 'full';
+      calculatePrice();
+    }
+
+    function calcFormulaTotal(base, sibs) {
+      if (sibs === 1) return base;
+      if (sibs === 2) return base + base * 0.90;
+      if (sibs === 3) return base + base * 0.90 + base * 0.88;
+      return base + base * 0.90 + base * 0.88 + base * 0.85;
+    }
+
+    function calculatePrice() {
+      const planIdx = Number(document.getElementById('calcPlan').value || 0);
+      const plan = currentActivity.calcPlans[planIdx];
+      const nat = document.getElementById('calcNat').value;
+      const cat = document.getElementById('calcCat').value;
+      let sib = Number(document.getElementById('calcSib').value || 1);
+      const duration = document.getElementById('calcDuration').value;
+
+      document.getElementById('calcCatWrap').style.display = nat === 'eg' ? 'block' : 'none';
+      document.getElementById('calcSibWrap').style.display = plan.allowSib ? 'block' : 'none';
+      document.getElementById('calcDurationWrap').style.display = plan.allowHalf ? 'block' : 'none';
+
+      if (plan.maxSib && sib > plan.maxSib) sib = plan.maxSib;
+
+      let total = 0;
+      let breakdown = [];
+
+      if (plan.formula) {
+        let base = nat === 'eg' ? plan.baseEg : plan.baseNonEg;
+        if (nat === 'eg' && cat === 'mil') base = base * 0.90;
+        if (nat === 'eg' && cat === 'officer' && !plan.noOfficerDisc) base = base * 0.75;
+
+        if (duration === 'half' && plan.allowHalf) {
+          total = (base / 2) + 50;
+          breakdown.push(currentLang === 'ar' ? 'نصف شهر + ٥٠ ج (بدون خصم أخوات)' : 'Half month + 50 EGP (no sibling discount)');
+        } else {
+          total = plan.allowSib ? calcFormulaTotal(base, sib) : base;
+          breakdown.push(plan.allowSib ? (currentLang === 'ar' ? `${fmtNum(sib)} مشترك/أخوات` : `${sib} subscriber(s)`) : (currentLang === 'ar' ? 'سعر الباقة' : 'Package rate'));
+        }
+      } else {
+        const useCat = (cat === 'mil') ? 'mil' : 'civil';
+        const arr = nat === 'eg' ? plan.eg[useCat] : plan.nonEg;
+
+        if (duration === 'half' && plan.allowHalf) {
+          let baseOne = arr[0];
+          if (nat === 'eg' && cat === 'officer' && !plan.noOfficerDisc) baseOne = plan.eg.civil[0] * 0.75;
+          total = (baseOne / 2) + 50;
+          breakdown.push(currentLang === 'ar' ? 'نصف شهر للفرد + ٥٠ ج (لا يوجد خصم أخوات)' : 'Half month per person + 50 EGP');
+        } else {
+          if (nat === 'eg' && cat === 'officer' && !plan.noOfficerDisc) {
+            total = plan.eg.civil[Math.min(sib - 1, plan.eg.civil.length - 1)] * 0.75;
+            breakdown.push(currentLang === 'ar' ? 'شامل خصم ضباط السلاح ٢٥٪' : 'Includes 25% officers discount');
+          } else {
+            total = arr[Math.min(sib - 1, arr.length - 1)];
+            if (currentLang === 'ar') {
+              breakdown.push(nat === 'eg' ? (cat === 'mil' ? 'شامل خصم عسكري/عضو دار' : 'سعر المدني') : 'سعر غير المصريين');
+            } else {
+              breakdown.push(nat === 'eg' ? (cat === 'mil' ? 'Military / member rate' : 'Civilian rate') : 'Non-Egyptian rate');
+            }
+          }
+          if (plan.allowSib && sib > 1) breakdown.push(currentLang === 'ar' ? `لعدد ${fmtNum(sib)} أخوات` : `for ${sib} siblings`);
+        }
+      }
+
+      document.getElementById('calcTotal').textContent = fmtEGP(total);
+      document.getElementById('calcBreakdown').textContent = breakdown.join(' • ');
+    }
+
+    ['calcPlan', 'calcNat', 'calcCat', 'calcSib', 'calcDuration'].forEach(id => {
+      document.getElementById(id).addEventListener('change', calculatePrice);
+    });
+
+    function setupSlider(slides) {
+      clearInterval(slideTimer);
+      slideIndex = 0;
+      sliderBox.innerHTML = slides.map((src, i) => `
+        <img class="slide-img ${i === 0 ? 'active' : ''}" src="${src}" alt="Slide ${i + 1}" />
+      `).join('') + `<div class="slider-dots">${slides.map((_, i) => `
+        <button class="slider-dot ${i === 0 ? 'active' : ''}" onclick="goSlide(${i})" type="button" aria-label="Slide ${i + 1}"></button>
+      `).join('')}</div>`;
+
+      slideTimer = setInterval(() => {
+        goSlide((slideIndex + 1) % slides.length);
+      }, 3000);
+    }
+
+    function goSlide(idx) {
+      const imgs = sliderBox.querySelectorAll('.slide-img');
+      const dots = sliderBox.querySelectorAll('.slider-dot');
+      if (!imgs.length) return;
+      imgs.forEach(img => img.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+      slideIndex = idx;
+      imgs[slideIndex].classList.add('active');
+      if (dots[slideIndex]) dots[slideIndex].classList.add('active');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      document.getElementById('tab-calc').style.display = tab === 'calc' ? 'block' : 'none';
+      document.getElementById('tab-prices').style.display = tab === 'prices' ? 'block' : 'none';
+      document.getElementById('tab-schedule').style.display = tab === 'schedule' ? 'block' : 'none';
+      document.getElementById('tab-coaches').style.display = tab === 'coaches' ? 'block' : 'none';
+    }
+
+    function renderPrices() {
+      const t = UI[currentLang];
+      const catToggle = document.getElementById('catToggle');
+      catToggle.style.display = currentNat === 'eg' ? 'inline-flex' : 'none';
+
+      const rows = currentNat === 'eg'
+        ? currentActivity.prices.eg[currentCat]
+        : currentActivity.prices.nonEg;
+
+      document.getElementById('pricesContent').innerHTML = `
+        <table>
+          <thead><tr><th>${t.tblItem}</th><th>${t.tblPrice}</th></tr></thead>
+          <tbody>${rows.map(([label, price]) => `<tr><td>${label}</td><td><strong>${price}</strong></td></tr>`).join('')}</tbody>
+        </table>
+      `;
+    }
+
+    function renderSchedule() {
+      document.getElementById('scheduleContent').innerHTML =
+        currentActivity.schedule[currentLang].map(item => `<li>${item}</li>`).join('');
+    }
+
+    function renderCoaches() {
+      const t = UI[currentLang];
+      document.getElementById('coachesContent').innerHTML =
+        currentActivity.coaches.map(c => `
+          <div class="coach-card">
+            <div>
+              <strong>${c.name[currentLang]}</strong>
+              <div style="font-size:0.88rem;color:var(--muted);">${c.note[currentLang]}</div>
+            </div>
+            <a class="btn-call" href="tel:${c.phone}">${t.callCoach}${c.phone}</a>
+          </div>
+        `).join('');
+    }
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      clearInterval(slideTimer);
+      detailView.style.display = 'none';
+      gridView.style.display = 'grid';
+    });
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      applyLanguage();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('#natToggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentNat = btn.dataset.nat;
+        document.querySelectorAll('#natToggle .toggle-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderPrices();
+      });
+    });
+
+    document.querySelectorAll('#catToggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCat = btn.dataset.cat;
+        document.querySelectorAll('#catToggle .toggle-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderPrices();
+      });
+    });
+
+    // Audio Toggle
+    const bgMusic = document.getElementById('bgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    const audioIcon = document.getElementById('audioIcon');
+    const audioLabel = document.getElementById('audioLabel');
+    let isPlaying = false;
+
+    audioToggle.addEventListener('click', async () => {
+      try {
+        if (!isPlaying) {
+          await bgMusic.play();
+          isPlaying = true;
+          audioIcon.textContent = '🔊';
+          audioLabel.textContent = UI[currentLang].mute;
+          audioToggle.classList.remove('muted');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          audioIcon.textContent = '🔇';
+          audioLabel.textContent = UI[currentLang].play;
+          audioToggle.classList.add('muted');
+        }
+      } catch (e) {
+        audioLabel.textContent = UI[currentLang].noAudio;
+      }
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
